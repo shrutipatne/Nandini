@@ -1,0 +1,179 @@
+ 
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(to right,#e3f2fd,#ffffff);
+}
+
+/* HEADER */
+header{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    padding:10px;
+    width:250px;
+    border-radius:20px;
+    border:1px solid #ccc;
+}
+
+/* BOOK GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.book{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+.book:hover{
+    transform:scale(1.05);
+}
+
+.book img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.book h3{
+    margin:10px 0;
+}
+
+/* BUTTONS */
+button{
+    padding:8px 12px;
+    margin:5px;
+    border:none;
+    background:#0d47a1;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+/* FOOTER */
+footer{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Digital Library</h1>
+    <p>Access Knowledge Anytime, Anywhere</p>
+</header>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search books..." onkeyup="searchBooks()">
+</div>
+
+<div class="container" id="bookList">
+
+    <div class="book">
+        <img src="https://covers.openlibrary.org/b/id/10523338-L.jpg">
+        <h3>Java Programming</h3>
+        <p>Author: James Gosling</p>
+        <button onclick="readBook()">Read</button>
+        <button onclick="downloadBook()">Download</button>
+    </div>
+
+    <div class="book">
+        <img src="https://covers.openlibrary.org/b/id/8231856-L.jpg">
+        <h3>Python Basics</h3>
+        <p>Author: Guido van Rossum</p>
+        <button onclick="readBook()">Read</button>
+        <button onclick="downloadBook()">Download</button>
+    </div>
+
+    <div class="book">
+        <img src="https://covers.openlibrary.org/b/id/9875321-L.jpg">
+        <h3>Web Development</h3>
+        <p>Author: John Doe</p>
+        <button onclick="readBook()">Read</button>
+        <button onclick="downloadBook()">Download</button>
+    </div>
+
+    <div class="book">
+        <img src="https://covers.openlibrary.org/b/id/11153215-L.jpg">
+        <h3>Data Structures</h3>
+        <p>Author: Mark Allen</p>
+        <button onclick="readBook()">Read</button>
+        <button onclick="downloadBook()">Download</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Digital Library</p>
+</footer>
+
+<script>
+function readBook(){
+    alert("Opening book...");
+}
+
+function downloadBook(){
+    alert("Downloading book...");
+}
+
+// SEARCH FUNCTION
+function searchBooks(){
+    let input = document.getElementById("search").value.toLowerCase();
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(book=>{
+        let title = book.innerText.toLowerCase();
+        if(title.includes(input)){
+            book.style.display="block";
+        } else {
+            book.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
+```
